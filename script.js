@@ -21,6 +21,7 @@ document.addEventListener('click', function (e) {
    Performance-optimized, no framework dependencies
    ============================================ */
 
+(function(){document.querySelectorAll('img').forEach(function(img){if(img.complete&&!img.naturalWidth&&!img.dataset.retry2){img.dataset.retry2='1';var s=img.getAttribute('src')||'';img.setAttribute('src',s.indexOf('assets/')===0?s.slice(7):'assets/'+s);}});})();
 (function () {
   'use strict';
 
