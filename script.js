@@ -706,3 +706,18 @@ document.addEventListener('click', function (e) {
     }, true);
   });
 })();
+
+/* ============================================
+   Image path safety - if an image 404s, retry with/without the assets/ folder
+   ============================================ */
+(function () {
+  'use strict';
+  document.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', function () {
+      if (img.dataset.retry) return;
+      img.dataset.retry = '1';
+      const src = img.getAttribute('src') || '';
+      img.setAttribute('src', src.indexOf('assets/') === 0 ? src.slice(7) : 'assets/' + src);
+    });
+  });
+})();
